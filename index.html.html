@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة زفاف محمد و سارة | ليلة نيلية استثنائية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Changa:wght@500;700;800&family=Lalezar&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nile: {
+              deep: '#071E3D',
+              royal: '#0D3B66',
+              bright: '#1D6FA5',
+              sky: '#38A3D1',
+              mist: '#EBF6FC'
+            },
+            gold: {
+              light: '#F6E299',
+              DEFAULT: '#D4AF37',
+              dark: '#A67C00'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --font-names: 'Aref Ruqaa', serif;
+      --font-headings: 'Reem Kufi', sans-serif;
+      --font-body: 'Cairo', sans-serif;
+      --nile-deep: #071E3D;
+      --nile-royal: #0D3B66;
+      --nile-bright: #1D6FA5;
+      --nile-sky: #38A3D1;
+      --gold: #D4AF37;
+      --gold-light: #F6E299;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top right, #165B8C 0%, #0B2D52 45%, #061830 100%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-names { font-family: var(--font-names); }
+    .font-headings { font-family: var(--font-headings); }
+    .font-body { font-family: var(--font-body); }
+    .font-amiri { font-family: 'Amiri', serif; }
+    .font-ruqaa { font-family: 'Aref Ruqaa', serif; }
+    .font-reem { font-family: 'Reem Kufi', sans-serif; }
+    .font-lalezar { font-family: 'Lalezar', cursive; }
+
+    /* خلفية أمواج نيلية متحركة */
+    #nile-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* الظرف الكبير التفاعلي لفتح الدعوة */
+    .envelope-stage {
+      perspective: 1400px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 370px);
+      height: 250px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #0E4473 0%, #082747 100%);
+      border-radius: 24px;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 25px 60px rgba(3, 15, 34, 0.75), inset 0 0 30px rgba(56, 163, 209, 0.25);
+      overflow: hidden;
+    }
+
+    .envelope-letter-preview {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 18px;
+      bottom: 18px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #F4EFE2 100%);
+      color: #071E3D;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+    }
+
+    .envelope-wrapper.opened .envelope-letter-preview {
+      transform: translateY(-115px) scale(1.04);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #165B8C 0%, #0D3B66 50%, #09294A 100%);
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      border-top: 2px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #1F78B4 0%, #10497A 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 74px;
+      height: 74px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #F6E299, #D4AF37 55%, #8F6800 100%);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.65), inset 0 2px 6px rgba(255, 255, 255, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #071E3D;
+      z-index: 5;
+      transition: all 0.55s ease;
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      animation: pulseSeal 2.2s infinite ease-in-out;
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.3) rotate(90deg);
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+      50% { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
+    }
+
+    /* أنيميشن ظهور المحتويات المتتابع بعد فتح الظرف */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(34px) scale(0.97);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* أنماط بطاقات متنوعة لكل قسم لإعطاء طابع مبهج ومختلف */
+    .section-royal-sky {
+      background: linear-gradient(155deg, rgba(29, 111, 165, 0.34) 0%, rgba(10, 42, 78, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 163, 209, 0.42);
+      box-shadow: 0 18px 42px rgba(4, 18, 38, 0.48);
+    }
+
+    .section-pearl-card {
+      background: linear-gradient(160deg, rgba(248, 252, 255, 0.97) 0%, rgba(232, 244, 253, 0.95) 100%);
+      color: #071E3D;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 20px 45px rgba(4, 20, 44, 0.45);
+    }
+
+    .section-azure-glass {
+      background: linear-gradient(135deg, rgba(16, 73, 122, 0.72) 0%, rgba(7, 30, 61, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 18px 40px rgba(4, 18, 38, 0.5);
+    }
+
+    .section-gold-trim {
+      background: linear-gradient(145deg, rgba(13, 59, 102, 0.85) 0%, rgba(22, 91, 140, 0.65) 100%);
+      border: 1.5px solid rgba(246, 226, 153, 0.5);
+      box-shadow: 0 16px 38px rgba(4, 18, 38, 0.45);
+    }
+
+    /* شريط تمرير ناعم */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #071E3D; }
+    ::-webkit-scrollbar-thumb { background: #1D6FA5; border-radius: 9999px; }
+
+    .floating-ornament {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-nile-deep">
+
+  <!-- خلفية أمواج النيل المضيئة -->
+  <canvas id="nile-bg-canvas"></canvas>
+
+  <!-- إشعارات عائمة أنيقة بدلاً من alert -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- شريط التحكم العلوي (يظهر للأدمن أو للتبديل السريع) -->
+  <header id="admin-topbar" class="sticky top-0 z-50 bg-nile-deep/85 backdrop-blur-xl border-b border-sky-400/25 px-3 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38A3D1] shrink-0"></span>
+        <span id="topbar-couple-title" class="text-xs sm:text-sm font-extrabold text-gold-light truncate">محمد و سارة</span>
+        <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 shrink-0">
+          <i class="fa-solid fa-cloud-arrow-up text-[10px]"></i>
+          <span id="sync-status-text">مزامنة سحابية نشطة</span>
+        </span>
+      </div>
+
+      <div class="inline-flex items-center p-1 rounded-full bg-nile-royal/90 border border-sky-300/30 shrink-0">
+        <button id="btn-mode-guest" onclick="switchMode('guest')" class="px-3 py-1 rounded-full text-xs font-extrabold transition-all text-sky-100 hover:text-white">
+          <i class="fa-solid fa-envelope-open-text ml-1"></i>معاينة الدعوة
+        </button>
+        <button id="btn-mode-admin" onclick="switchMode('admin')" class="px-3 py-1 rounded-full text-xs font-extrabold transition-all bg-gradient-to-l from-gold to-gold-light text-nile-deep shadow">
+          <i class="fa-solid fa-sliders ml-1"></i>لوحة التحكم
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. شاشة الظرف التفاعلي لفتح الدعوة ==================== -->
+  <section id="envelope-gate" class="relative z-30 min-h-[calc(100vh-56px)] flex flex-col items-center justify-center px-4 py-10 text-center">
+    <div class="max-w-md w-full mx-auto space-y-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/20 border border-sky-300/40 text-sky-200 text-xs font-bold tracking-wide floating-ornament">
+        <i class="fa-solid fa-sparkles text-gold-light"></i>
+        <span>بطاقة دعوة ملكية خاصة لحضراتكم</span>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-sky-200/90 text-sm font-semibold">يسعدنا ويشرفنا حضور</p>
+        <h1 id="gate-guest-name" class="font-ruqaa text-3xl sm:text-4xl text-gold-light drop-shadow-[0_4px_14px_rgba(212,175,55,0.4)]">
+          ضيوفنا الكرام
+        </h1>
+        <p id="gate-guest-welcome" class="text-xs sm:text-sm text-sky-100/90 max-w-sm mx-auto leading-relaxed">
+          وجودكم معنا هو سر بهجة هذه الليلة واكتمال فرحتنا على ضفاف النيل
+        </p>
+      </div>
+
+      <!-- الظرف الكبير التفاعلي -->
+      <div class="envelope-stage py-4">
+        <div id="interactive-envelope" onclick="openWeddingEnvelope()" class="envelope-wrapper" role="button" tabindex="0" aria-label="افتح ظرف الدعوة">
+          <div class="envelope-back"></div>
+
+          <!-- الورقة الداخلية التي تخرج عند الفتح -->
+          <div class="envelope-letter-preview">
+            <span class="text-[11px] font-bold text-sky-700 tracking-wider">بكل الحب ننتظركم</span>
+            <h2 id="envelope-couple-names" class="font-ruqaa text-2xl sm:text-3xl text-nile-deep my-1">محمد & سارة</h2>
+            <p id="envelope-date-preview" class="text-xs font-extrabold text-amber-700">20 - 12 - 2026</p>
+          </div>
+
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+
+          <!-- الختم الذهبي + زر الفتح المبتكر -->
+          <div class="wax-seal">
+            <i class="fa-solid fa-heart text-lg mb-0.5"></i>
+            <span class="text-[10px] font-black leading-none">افتح</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- زر إضافي أنيق أسفل الظرف -->
+      <div class="pt-2">
+        <button onclick="openWeddingEnvelope()" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-l from-gold via-gold-light to-gold text-nile-deep font-black text-sm sm:text-base shadow-[0_12px_30px_rgba(212,175,55,0.45)] hover:scale-105 active:scale-95 transition-all">
+          <i class="fa-solid fa-envelope-open text-nile-deep group-hover:rotate-12 transition-transform"></i>
+          <span id="gate-open-btn-label">فضّ الختم وادخل ليلتنا السعيدة</span>
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. عرض الدعوة الكاملة للمدعو (تصميم متعدد الأنماط) ==================== -->
+  <main id="guest-view" class="hidden relative z-20 max-w-2xl mx-auto px-4 pt-6 pb-24 space-y-7">
+
+    <!-- مشغل الموسيقى العائم -->
+    <div id="floating-audio-bar" class="hidden sticky top-16 z-40 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-nile-deep/90 backdrop-blur-xl border border-sky-300/35 shadow-lg">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="audio-toggle-btn" onclick="toggleWeddingAudio()" class="w-9 h-9 rounded-full bg-gradient-to-tr from-gold to-gold-light text-nile-deep flex items-center justify-center shadow shrink-0">
+          <i id="audio-toggle-icon" class="fa-solid fa-pause text-xs"></i>
+        </button>
+        <div class="truncate">
+          <p class="text-xs font-extrabold text-gold-light truncate">موسيقى ليلة العمر</p>
+          <p id="audio-track-status" class="text-[10px] text-sky-200 truncate">تعمل الآن في الخلفية</p>
+        </div>
+      </div>
+      <span class="text-[10px] px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-200 font-bold shrink-0">
+        <i class="fa-solid fa-music ml-1"></i>أجواء نيلية
+      </span>
+    </div>
+
+    <!-- الصفحة/البطاقة 1: الترحيب الملكي والآية وأسماء العروسين (طابع كلاسيكي فاخر) -->
+    <section class="reveal-card section-royal-sky rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-12 -left-12 w-36 h-36 rounded-full bg-gold/15 blur-2xl pointer-events-none"></div>
+
+      <p class="font-amiri text-gold-light text-lg sm:text-xl mb-3">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+      <blockquote id="inv-verse" class="font-amiri text-base sm:text-lg text-sky-50 leading-relaxed max-w-lg mx-auto mb-5 px-3 py-2.5 rounded-2xl bg-nile-deep/45 border border-sky-300/20">
+        "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"
+      </blockquote>
+
+      <!-- صورة العروسين / البانر المضاف من الإعدادات -->
+      <div id="inv-hero-photo-wrap" class="hidden my-5">
+        <div class="relative mx-auto max-w-sm rounded-3xl overflow-hidden border-2 border-gold/60 shadow-[0_14px_35px_rgba(0,0,0,0.45)]">
+          <img id="inv-hero-photo" src="" alt="صورة الحفل" class="w-full h-64 object-cover" onerror="this.parentElement.parentElement.classList.add('hidden')" />
+          <div class="absolute inset-0 bg-gradient-to-t from-nile-deep/75 via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 right-4 text-xs font-bold text-gold-light">
+            <i class="fa-solid fa-heart text-rose-400 ml-1"></i>بداية حكايتنا الجميلة
+          </span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-sky-200 font-bold mb-2">تتشرف عائلتا العروسين بدعوة سيادتكم لحضور حفل زفاف</p>
+
+      <div class="my-4 py-3">
+        <h1 id="inv-groom-name" class="font-names text-4xl sm:text-6xl text-gold-light drop-shadow-[0_4px_18px_rgba(212,175,55,0.45)]">
+          محمد
+        </h1>
+        <div class="flex items-center justify-center gap-3 my-2">
+          <span class="h-[1px] w-14 bg-gradient-to-l from-gold to-transparent"></span>
+          <span class="w-9 h-9 rounded-full bg-gold/20 border border-gold/60 flex items-center justify-center text-gold-light font-amiri text-xl">&</span>
+          <span class="h-[1px] w-14 bg-gradient-to-r from-gold to-transparent"></span>
+        </div>
+        <h1 id="inv-bride-name" class="font-names text-4xl sm:text-6xl text-white drop-shadow-[0_4px_18px_rgba(56,163,209,0.5)]">
+          سارة
+        </h1>
+      </div>
+
+      <!-- رسالة ترحيبية خاصة تجعل المدعو يشعر بقيمته -->
+      <div class="mt-5 p-4 rounded-2xl bg-gradient-to-l from-sky-500/20 via-nile-deep/60 to-sky-500/20 border border-gold/40">
+        <p class="text-xs font-extrabold text-gold-light mb-1">
+          <i class="fa-solid fa-crown ml-1"></i>رسالة خاصة إلى: <span id="inv-guest-badge-name" class="underline decoration-gold">ضيفنا الغالي</span>
+        </p>
+        <p id="inv-personal-message" class="font-amiri text-base sm:text-lg text-white leading-relaxed">
+          لأنكم من أقرب الناس إلى قلوبنا، لا تكتمل فرحتنا ولا تضيء ليلتنا النيلية إلا بتشريفكم وحضوركم الكريم بيننا.
+        </p>
+      </div>
+    </section>
+
+    <!-- الصفحة/البطاقة 2: بطاقة الموعد والعد التنازلي (طابع لؤلؤي مشرق مختلف تماماً) -->
+    <section class="reveal-card section-pearl-card rounded-3xl p-6 sm:p-7 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100 text-nile-royal text-xs font-black mb-3">
+        <i class="fa-regular fa-calendar-check text-sky-600"></i>
+        <span>موعد انطلاق ليلتنا السعيدة</span>
+      </div>
+
+      <h2 id="inv-date-arabic" class="font-headings text-2xl sm:text-3xl font-extrabold text-nile-deep">
+        الأحد 20 ديسمبر 2026
+      </h2>
+      <p id="inv-date-display" class="text-lg font-black text-sky-700 tracking-widest mt-1">
+        20 - 12 - 2026
+      </p>
+
+      <!-- عداد تنازلي حي -->
+      <div class="grid grid-cols-4 gap-2.5 max-w-md mx-auto my-5">
+        <div class="p-3 rounded-2xl bg-nile-deep text-white shadow">
+          <span id="cd-days" class="block text-xl sm:text-2xl font-black text-gold-light">00</span>
+          <span class="text-[11px] text-sky-200 font-bold">يوم</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-nile-deep text-white shadow">
+          <span id="cd-hours" class="block text-xl sm:text-2xl font-black text-gold-light">00</span>
+          <span class="text-[11px] text-sky-200 font-bold">ساعة</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-nile-deep text-white shadow">
+          <span id="cd-mins" class="block text-xl sm:text-2xl font-black text-gold-light">00</span>
+          <span class="text-[11px] text-sky-200 font-bold">دقيقة</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-nile-deep text-white shadow">
+          <span id="cd-secs" class="block text-xl sm:text-2xl font-black text-sky-300">00</span>
+          <span class="text-[11px] text-sky-200 font-bold">ثانية</span>
+        </div>
+      </div>
+
+      <!-- تنبيه المواعيد الأنيق -->
+      <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300/80 text-right flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+          <i class="fa-solid fa-clock text-lg"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-black text-nile-deep mb-0.5">دقة المواعيد سر تميّز رحلتنا النيلية</h3>
+          <p id="inv-trip-timing" class="text-xs sm:text-sm text-slate-700 font-semibold leading-relaxed">
+            التجمع على مرسى اليخت الساعة 3:30 عصراً، ويتحرك اليخت في تمام الساعة 4:00 عصراً للاستمتاع بسحر الغروب على النيل.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الصفحة/البطاقة 3: برنامج الرحلة والمكان والخريطة (طابع أزرق زجاجي عصري) -->
+    <section class="reveal-card section-azure-glass rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between border-b border-sky-300/20 pb-3">
+        <div>
+          <span class="text-[11px] font-bold text-sky-300">تفاصيل المكان والبرنامج</span>
+          <h2 class="font-headings text-xl sm:text-2xl font-bold text-white">رحلة نيلية لا تُنسى</h2>
+        </div>
+        <div class="w-11 h-11 rounded-2xl bg-sky-400/20 border border-sky-300/35 flex items-center justify-center text-gold-light">
+          <i class="fa-solid fa-ship text-lg"></i>
+        </div>
+      </div>
+
+      <!-- خط سير الرحلة بأسلوب بصري مبهج -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-3.5 rounded-2xl bg-nile-deep/65 border border-sky-300/25">
+          <span class="text-[11px] font-black text-gold-light block mb-1">01 • الاستقبال</span>
+          <p class="text-xs text-sky-100 leading-relaxed">الترحيب بالضيوف على متن اليخت والتقاط الصور التذكارية قبل الإبحار.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-nile-deep/65 border border-sky-300/25">
+          <span class="text-[11px] font-black text-gold-light block mb-1">02 • الإبحار والغروب</span>
+          <p class="text-xs text-sky-100 leading-relaxed">انطلاق الرحلة في قلب النيل مع أجمل الفقرات الموسيقية وأجواء الفرح.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-nile-deep/65 border border-sky-300/25">
+          <span class="text-[11px] font-black text-gold-light block mb-1">03 • العشاء والاحتفال</span>
+          <p class="text-xs text-sky-100 leading-relaxed">بوفيه عشاء فاخر وتورتة الزفاف وسط أجواء عائلية دافئة ومبهجة.</p>
+        </div>
+      </div>
+
+      <!-- عنوان المرسى وزر الخريطة -->
+      <div class="p-4 rounded-2xl bg-sky-950/70 border border-sky-300/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-xs font-bold text-sky-300">
+            <i class="fa-solid fa-location-dot text-gold-light ml-1"></i>موقع المرسى واليخت:
+          </p>
+          <p id="inv-yacht-address" class="text-sm sm:text-base font-extrabold text-white">
+            مرسى نايل كروز - كورنيش النيل، المعادي، القاهرة
+          </p>
+        </div>
+        <a id="inv-maps-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-l from-sky-500 to-nile-bright hover:from-sky-400 hover:to-sky-600 text-white font-extrabold text-xs sm:text-sm shadow-lg transition-all shrink-0">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>افتح الموقع على الخريطة</span>
+        </a>
+      </div>
+
+      <!-- ملاحظات وتعليمات إضافية قابلة للتخصيص من لوحة التحكم -->
+      <div id="inv-notes-container" class="space-y-2.5">
+        <div class="p-3.5 rounded-2xl bg-gold/15 border border-gold/40 flex items-start gap-3">
+          <i class="fa-solid fa-circle-info text-gold-light mt-0.5"></i>
+          <p id="inv-attendance-note" class="text-xs sm:text-sm text-sky-50 font-semibold leading-relaxed">
+            يرجى التواجد قبل موعد الإبحار بـ 30 دقيقة لضمان سهولة الصعود لليخت، ونتمنى لكم أوقاتاً مليئة بالسعادة.
+          </p>
+        </div>
+        <!-- قائمة التعليمات والملاحظات الإضافية الديناميكية -->
+        <div id="inv-custom-notes-list" class="space-y-2"></div>
+      </div>
+
+      <!-- معرض صور إضافي إن وجد -->
+      <div id="inv-gallery-wrap" class="hidden space-y-2 pt-2">
+        <h3 class="text-xs font-extrabold text-gold-light">
+          <i class="fa-regular fa-images ml-1"></i>لقطات خاصة من تجهيزات ليلتنا
+        </h3>
+        <div id="inv-gallery-grid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- الصفحة/البطاقة 4: بطاقة الدخول الذكية (QR Code) + تعديل عدد الأفراد + تأكيد الحضور عبر واتساب -->
+    <section class="reveal-card section-gold-trim rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="text-center space-y-1">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 text-gold-light text-[11px] font-black">
+          <i class="fa-solid fa-qrcode"></i>بطاقة الدخول الشخصية
+        </span>
+        <h2 class="font-headings text-xl sm:text-2xl font-extrabold text-white">تأكيد الحضور وعدد المرافقين</h2>
+        <p class="text-xs text-sky-200">يمكنك تعديل عدد الأفراد الفعلي وإرسال تأكيدك مباشرة إلى العريس عبر واتساب</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center bg-nile-deep/75 p-5 rounded-3xl border border-sky-300/25">
+        <!-- كود QR -->
+        <div class="flex flex-col items-center justify-center text-center">
+          <div id="guest-qrcode-box" class="p-3.5 bg-white rounded-2xl shadow-[0_10px_25px_rgba(0,0,0,0.4)] border-2 border-gold"></div>
+          <span id="inv-ticket-code" class="mt-2.5 text-xs font-mono font-extrabold text-gold-light tracking-wider">VIP-001</span>
+          <span class="text-[11px] text-sky-200 mt-0.5">يُبرز عند بوابة الصعود لليخت</span>
+        </div>
+
+        <!-- التحكم في عدد الأفراد وتأكيد الواتساب -->
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-sky-950/80 border border-sky-300/25">
+            <div class="flex items-center justify-between text-xs text-sky-200 mb-2">
+              <span>العدد المخصص بالدعوة:</span>
+              <strong id="inv-max-guests" class="text-gold-light text-sm">2 أفراد</strong>
+            </div>
+
+            <label class="block text-xs font-bold text-white mb-2">اختر عدد الأفراد الحاضرين فعلياً:</label>
+            <div class="flex items-center justify-between gap-3 bg-nile-deep p-2 rounded-xl border border-sky-400/30">
+              <button type="button" onclick="adjustGuestAttendingCount(-1)" class="w-10 h-10 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 text-white font-black text-lg transition">
+                -
+              </button>
+              <div class="text-center">
+                <span id="inv-attending-count" class="text-2xl font-black text-gold-light">2</span>
+                <span class="block text-[10px] text-sky-300">فرد / أفراد</span>
+              </div>
+              <button type="button" onclick="adjustGuestAttendingCount(1)" class="w-10 h-10 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 text-white font-black text-lg transition">
+                +
+              </button>
+            </div>
+            <p id="inv-count-hint" class="text-[11px] text-sky-300 mt-1.5 text-center">يمكنك تقليل العدد إذا تغيرت ظروف أحد المرافقين</p>
+          </div>
+
+          <!-- رسالة تهنئة اختيارية من المدعو -->
+          <div>
+            <input id="guest-wish-input" type="text" placeholder="اكتب كلمة تهنئة رقيقة للعروسين (اختياري)..." class="w-full px-3.5 py-2.5 rounded-xl bg-nile-deep/90 border border-sky-300/30 text-xs text-white placeholder-sky-300/60 focus:outline-none focus:border-gold" />
+          </div>
+
+          <!-- زر تأكيد الحضور المباشر عبر واتساب -->
+          <button onclick="confirmAttendanceViaWhatsApp()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-sm shadow-[0_10px_25px_rgba(16,185,129,0.4)] flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>تأكيد الحضور وإرسال العدد واتساب</span>
+          </button>
+
+          <button onclick="apologizeViaWhatsApp()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-sky-200 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>إرسال اعتذار وتهنئة رقيقة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- تذييل أنيق -->
+    <footer class="text-center text-xs text-sky-200/80 pt-2 pb-6">
+      <p class="font-amiri text-base text-gold-light mb-1">دامت الأفراح في دياركم عامرة</p>
+      <p>بكل الحب • <span id="footer-couple-names">محمد و سارة</span></p>
+    </footer>
+  </main>
+
+  <!-- ==================== 3. لوحة التحكم الشاملة والمزامنة السحابية ==================== -->
+  <section id="admin-view" class="hidden relative z-20 max-w-4xl mx-auto px-4 pt-6 pb-24 space-y-6">
+
+    <!-- بطاقة المزامنة السحابية والربط بين أكثر من هاتف -->
+    <div class="section-royal-sky rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sky-300/20 pb-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-extrabold mb-1">
+            <i class="fa-solid fa-wifi"></i>تحكم مشترك من أكثر من هاتف
+          </span>
+          <h2 class="text-lg sm:text-xl font-black text-white">المزامنة التلقائية السحابية ورابط الدعوة المختصر</h2>
+        </div>
+        <button onclick="forceManualSync()" class="px-4 py-2 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/40 text-xs font-extrabold text-white flex items-center gap-2 self-start sm:self-auto">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <span>مزامنة الآن</span>
+        </button>
+      </div>
+
+      <!-- كود الغرفة السحابية المشترك للتحكم من هواتف متعددة -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded-2xl bg-nile-deep/75 border border-sky-300/25 space-y-2.5">
+          <label class="block text-xs font-extrabold text-gold-light">
+            <i class="fa-solid fa-mobile-screen-button ml-1"></i>كود المزامنة بين الهواتف (Room ID):
+          </label>
+          <div class="flex items-center gap-2">
+            <input id="sync-room-input" type="text" class="flex-1 px-3 py-2 rounded-xl bg-sky-950 border border-sky-400/35 text-xs font-mono font-bold text-white" placeholder="مثال: mohamed-wedding-2026" />
+            <button onclick="connectCustomSyncRoom()" class="px-3.5 py-2 rounded-xl bg-gold text-nile-deep font-black text-xs shrink-0">
+              ربط الهاتف
+            </button>
+          </div>
+          <p class="text-[11px] text-sky-200 leading-relaxed">
+            افتح نفس الرابط على هاتفك الثاني أو هاتف العروس بنفس كود المزامنة، وستنتقل كل التعديلات والمدعوين وتسجيل الدخول لحظياً!
+          </p>
+        </div>
+
+        <!-- إعداد الرابط المختصر باسم العريس -->
+        <div class="p-4 rounded-2xl bg-nile-deep/75 border border-sky-300/25 space-y-2.5">
+          <label class="block text-xs font-extrabold text-gold-light">
+            <i class="fa-solid fa-link ml-1"></i>الرابط الأساسي المختصر (باسم العريس):
+          </label>
+          <input id="set-base-url" type="url" class="set-field w-full px-3 py-2 rounded-xl bg-sky-950 border border-sky-400/35 text-xs text-white text-left" dir="ltr" placeholder="https://mohamed-wedding.netlify.app" />
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button onclick="copyShortMasterLink()" class="px-3 py-1.5 rounded-lg bg-sky-500/30 hover:bg-sky-500/45 text-white text-[11px] font-extrabold">
+              <i class="fa-solid fa-copy ml-1"></i>نسخ الرابط العام
+            </button>
+            <button onclick="copyAdminControlLink()" class="px-3 py-1.5 rounded-lg bg-amber-500/25 hover:bg-amber-500/40 text-gold-light text-[11px] font-extrabold">
+              <i class="fa-solid fa-user-shield ml-1"></i>نسخ رابط التحكم للهاتف الثاني
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تبويبات لوحة التحكم -->
+    <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-nile-deep/85 border border-sky-300/25">
+      <button id="tab-btn-guests" onclick="switchAdminTab('guests')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-l from-gold to-gold-light text-nile-deep shadow transition">
+        <i class="fa-solid fa-users ml-1"></i>المدعوين والواتساب
+      </button>
+      <button id="tab-btn-settings" onclick="switchAdminTab('settings')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-sky-200 hover:text-white transition">
+        <i class="fa-solid fa-pen-to-square ml-1"></i>تعديل المحتوى والصور
+      </button>
+      <button id="tab-btn-scanner" onclick="switchAdminTab('scanner')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-sky-200 hover:text-white transition">
+        <i class="fa-solid fa-qrcode ml-1"></i>ماسح الدخول (QR)
+      </button>
+    </div>
+
+    <!-- ===== التبويب 1: إدارة المدعوين وإرسال الواتساب المباشر ===== -->
+    <div id="admin-tab-guests" class="space-y-5">
+      <!-- إحصائيات سريعة -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="section-azure-glass p-4 rounded-2xl text-center">
+          <span class="text-[11px] text-sky-200 block">إجمالي الدعوات</span>
+          <strong id="stat-total-invites" class="text-2xl font-black text-white">0</strong>
+        </div>
+        <div class="section-azure-glass p-4 rounded-2xl text-center">
+          <span class="text-[11px] text-sky-200 block">إجمالي الأفراد</span>
+          <strong id="stat-total-people" class="text-2xl font-black text-gold-light">0</strong>
+        </div>
+        <div class="section-azure-glass p-4 rounded-2xl text-center">
+          <span class="text-[11px] text-sky-200 block">تم تأكيد حضورهم</span>
+          <strong id="stat-confirmed-people" class="text-2xl font-black text-emerald-400">0</strong>
+        </div>
+        <div class="section-azure-glass p-4 rounded-2xl text-center">
+          <span class="text-[11px] text-sky-200 block">حضروا اليخت (QR)</span>
+          <strong id="stat-checkedin-people" class="text-2xl font-black text-sky-300">0</strong>
+        </div>
+      </div>
+
+      <!-- نموذج إضافة مدعو جديد بعدد أفراد مخصص -->
+      <form onsubmit="handleAddGuest(event)" class="section-azure-glass rounded-3xl p-5 space-y-4">
+        <h3 class="text-base font-black text-gold-light">
+          <i class="fa-solid fa-user-plus ml-1.5"></i>إضافة مدعو جديد وإرسال دعوته فوراً
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-5">
+            <label class="block text-[11px] font-bold text-sky-200 mb-1">اسم المدعو أو العائلة *</label>
+            <input id="new-guest-name" type="text" required placeholder="مثال: أ. أحمد محمود والعائلة" class="w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-bold text-sky-200 mb-1">رقم الواتساب (بمفتاح الدولة)</label>
+            <input id="new-guest-phone" type="tel" dir="ltr" placeholder="2010XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white text-left" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-bold text-sky-200 mb-1">عدد الأفراد المسموح *</label>
+            <input id="new-guest-count" type="number" min="1" max="30" value="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white text-center font-black" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <input id="new-guest-note" type="text" placeholder="كلمة ترحيب خاصة لهذا المدعو (اختياري)..." class="flex-1 min-w-[200px] px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white" />
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-gold to-gold-light text-nile-deep font-black text-xs sm:text-sm shadow-lg hover:scale-[1.02] transition">
+            <i class="fa-solid fa-plus ml-1"></i>حفظ وإضافة للقائمة
+          </button>
+        </div>
+      </form>
+
+      <!-- قائمة المدعوين -->
+      <div id="guests-list-container" class="space-y-3"></div>
+    </div>
+
+    <!-- ===== التبويب 2: تعديل كافة النصوص والصور والملاحظات ===== -->
+    <div id="admin-tab-settings" class="hidden space-y-5">
+      <div class="section-azure-glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-base font-black text-gold-light border-b border-sky-300/20 pb-2.5">
+          <i class="fa-solid fa-heart ml-1"></i>البيانات الأساسية والمواعيد الأنيقة
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">اسم العريس</label>
+            <input id="set-groom" type="text" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-sm text-white font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">اسم العروسة</label>
+            <input id="set-bride" type="text" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-sm text-white font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">التاريخ الميلادي (للعد التنازلي)</label>
+            <input id="set-date-iso" type="date" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">شكل التاريخ المعروض</label>
+            <input id="set-date-display" type="text" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">رقم واتساب العريس لاستقبال التأكيدات *</label>
+            <input id="set-host-phone" type="tel" dir="ltr" placeholder="2010XXXXXXXX" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-sm text-white text-left" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">نص زر فتح الظرف</label>
+            <input id="set-gate-btn" type="text" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-sm text-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-sky-200 mb-1">الآية القرآنية أو العبارة الافتتاحية</label>
+          <textarea id="set-verse" rows="2" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-sky-200 mb-1">الرسالة الترحيبية الدافئة لكل مدعو</label>
+          <textarea id="set-personal-msg" rows="2" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gold-light mb-1">تفاصيل المواعيد الأنيقة (تبرز أهمية الالتزام بالوقت)</label>
+          <textarea id="set-trip-timing" rows="2" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">عنوان المرسى / القاعة</label>
+            <input id="set-yacht-address" type="text" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">رابط خرائط جوجل (Google Maps)</label>
+            <input id="set-maps-url" type="url" dir="ltr" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white text-left" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-sky-200 mb-1">الملحوظة الأساسية في الدعوة</label>
+          <textarea id="set-attendance-note" rows="2" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white"></textarea>
+        </div>
+      </div>
+
+      <!-- إضافة تعليمات أو ملاحظات إضافية مخصصة -->
+      <div class="section-azure-glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-base font-black text-gold-light">
+          <i class="fa-solid fa-list-check ml-1"></i>إضافة تعليمات أو معلومات إضافية داخل الدعوة
+        </h3>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="new-custom-note-title" type="text" placeholder="عنوان المعلومة (مثال: ملابس الحفل / ركن السيارات)" class="sm:w-1/3 px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white" />
+          <input id="new-custom-note-body" type="text" placeholder="اكتب نص المعلومة أو التعليمات هنا..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white" />
+          <button type="button" onclick="addCustomNoteItem()" class="px-4 py-2.5 rounded-xl bg-gold text-nile-deep font-black text-xs shrink-0">
+            <i class="fa-solid fa-plus ml-1"></i>إضافة
+          </button>
+        </div>
+        <div id="admin-custom-notes-list" class="space-y-2"></div>
+      </div>
+
+      <!-- إضافة صور داخل الإعدادات لتظهر في الدعوة -->
+      <div class="section-azure-glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-base font-black text-gold-light">
+          <i class="fa-regular fa-image ml-1"></i>إضافة صور العروسين أو اليخت لتظهر في الدعوة
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-nile-deep/70 border border-sky-300/25 space-y-2">
+            <label class="block text-xs font-bold text-white">الصورة الرئيسية أعلى الدعوة:</label>
+            <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'hero')" class="block w-full text-xs text-sky-200 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-white cursor-pointer" />
+            <input id="set-hero-photo-url" type="url" dir="ltr" placeholder="أو ضع رابط صورة مباشر https://..." class="set-field w-full px-3 py-2 rounded-xl bg-sky-950 border border-sky-400/30 text-xs text-white text-left" />
+            <button type="button" onclick="clearHeroPhoto()" class="text-[11px] text-rose-300 hover:underline">إزالة الصورة الرئيسية</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-nile-deep/70 border border-sky-300/25 space-y-2">
+            <label class="block text-xs font-bold text-white">إضافة صور إضافية لمعرض الدعوة:</label>
+            <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event, 'gallery')" class="block w-full text-xs text-sky-200 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold file:text-nile-deep cursor-pointer" />
+            <p class="text-[11px] text-sky-300">يتم ضغط الصور تلقائياً لسرعة التحميل والمزامنة بين الهواتف.</p>
+          </div>
+        </div>
+        <div id="admin-gallery-preview" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- الموسيقى والخطوط -->
+      <div class="section-azure-glass rounded-3xl p-5 sm:p-6 space-y-4">
+        <h3 class="text-base font-black text-gold-light">
+          <i class="fa-solid fa-music ml-1"></i>الموسيقى ونمط الخطوط
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">رابط ملف صوتي MP3 (اختياري)</label>
+            <input id="set-audio-url" type="url" dir="ltr" placeholder="https://example.com/song.mp3" class="set-field w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white text-left" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-200 mb-1">خط أسماء العروسين</label>
+            <select id="set-font-names" onchange="updateTypographySettings()" class="w-full px-3.5 py-2.5 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white font-bold">
+              <option value="'Aref Ruqaa', serif">خط الرقعة الملكي (Aref Ruqaa)</option>
+              <option value="'Amiri', serif">خط أميري الكلاسيكي (Amiri)</option>
+              <option value="'Reem Kufi', sans-serif">خط ريم كوفي الحديث (Reem Kufi)</option>
+              <option value="'Lalezar', cursive">خط لاليزار المبهج (Lalezar)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== التبويب 3: ماسح كود QR عند بوابة الدخول ===== -->
+    <div id="admin-tab-scanner" class="hidden space-y-5">
+      <div class="section-azure-glass rounded-3xl p-6 text-center space-y-4">
+        <h3 class="text-lg font-black text-gold-light">
+          <i class="fa-solid fa-camera ml-1.5"></i>فحص تذاكر المدعوين عند الصعود لليخت
+        </h3>
+        <p class="text-xs text-sky-200 max-w-md mx-auto">
+          وجّه كاميرا الهاتف نحو كود QR الخاص بالمدعو لتسجيل دخوله فوراً ومزامنة الحالة مع جميع الهواتف المتصلة.
+        </p>
+
+        <div id="qr-reader-container" class="max-w-sm mx-auto rounded-2xl overflow-hidden border-2 border-gold/50 bg-nile-deep min-h-[240px] flex items-center justify-center">
+          <span class="text-xs text-sky-300">اضغط على زر تشغيل الكاميرا بالأسفل</span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="startQrScanner()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow">
+            <i class="fa-solid fa-play ml-1"></i>تشغيل الكاميرا للفحص
+          </button>
+          <button onclick="stopQrScanner()" class="px-5 py-2.5 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-white font-black text-xs">
+            <i class="fa-solid fa-stop ml-1"></i>إيقاف الكاميرا
+          </button>
+        </div>
+
+        <!-- إدخال يدوي للكود -->
+        <div class="max-w-sm mx-auto pt-3 border-t border-sky-300/20 flex gap-2">
+          <input id="manual-ticket-input" type="text" placeholder="أو اكتب رقم التذكرة مثل VIP-001" class="flex-1 px-3.5 py-2 rounded-xl bg-nile-deep border border-sky-400/35 text-xs text-white uppercase" />
+          <button onclick="verifyManualTicket()" class="px-4 py-2 rounded-xl bg-gold text-nile-deep font-black text-xs">
+            تحقق
+          </button>
+        </div>
+
+        <div id="scanner-result-box" class="hidden max-w-md mx-auto p-4 rounded-2xl text-right"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- عنصر الصوت -->
+  <audio id="wedding-audio-player" loop preload="none"></audio>
+
+  <script>
+    // ==================== الإعدادات الافتراضية والحالة ====================
+    const STORAGE_KEY = 'nile_royal_wedding_v4';
+    const SYNC_CHANNEL_NAME = 'nile_royal_wedding_channel_v4';
+    // نقطة مزامنة سحابية مجانية وخفيفة للمزامنة الفورية بين الهواتف عبر الإنترنت
+    const CLOUD_KV_BASE = 'https://kvdb.io/A9x7kLmP2qRt8vWz3nBc';
+
+    const DEFAULT_SETTINGS = {
+      groom: 'محمد',
+      bride: 'سارة',
+      verse: '"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"',
+      personalMsg: 'لأنكم من أقرب الناس إلى قلوبنا، لا تكتمل فرحتنا ولا تضيء ليلتنا النيلية إلا بتشريفكم وحضوركم الكريم بيننا.',
+      gateBtnLabel: 'فضّ الختم وادخل ليلتنا السعيدة',
+      dateISO: '2026-12-20',
+      dateArabic: 'الأحد 20 ديسمبر 2026',
+      dateDisplay: '20 - 12 - 2026',
+      tripTiming: 'التجمع على مرسى اليخت الساعة 3:30 عصراً، ويتحرك اليخت في تمام الساعة 4:00 عصراً للاستمتاع بسحر الغروب على النيل — دقة المواعيد سر تميّز رحلتنا.',
+      yachtAddress: 'مرسى نايل كروز - كورنيش النيل، المعادي، القاهرة',
+      mapsUrl: 'https://maps.google.com',
+      attendanceNote: 'يرجى التواجد قبل موعد الإبحار بـ 30 دقيقة لضمان سهولة الصعود لليخت، وجودكم يصنع بهجة الليلة.',
+      hostPhone: '201000000000',
+      audioUrl: '',
+      baseUrl: '',
+      fontNames: "'Aref Ruqaa', serif",
+      heroPhoto: '',
+      galleryPhotos: [],
+      customNotes: [
+        { id: 'n1', title: 'إطلالة الحفل (Dress Code)', body: 'إطلالة أنيقة تناسب أجواء الرحلة النيلية الساحرة.' },
+        { id: 'n2', title: 'التصوير والذكريات', body: 'يسعدنا مشاركتكم أجمل اللقطات التذكارية معنا طوال الرحلة.' }
+      ]
+    };
+
+    const DEFAULT_GUESTS = [
+      {
+        id: 'VIP-001',
+        name: 'أ. محمود رمضان والعائلة',
+        phone: '201000000001',
+        maxCount: 3,
+        attendingCount: 3,
+        status: 'pending',
+        checkedIn: false,
+        note: 'تشريفكم على رأسنا ويزيد ليلتنا بهجة وسروراً.'
+      },
+      {
+        id: 'VIP-002',
+        name: 'د. كريم عبد الله',
+        phone: '201000000002',
+        maxCount: 2,
+        attendingCount: 2,
+        status: 'confirmed',
+        checkedIn: false,
+        note: 'وجودك معنا يا صديقي أساسي لاكتمال الفرحة.'
+      }
+    ];
+
+    let state = {
+      _syncedAt: Date.now(),
+      roomId: 'mohamed-sara-2026',
+      settings: { ...DEFAULT_SETTINGS },
+      guests: [...DEFAULT_GUESTS]
+    };
+
+    let currentMode = 'admin';
+    let activeGuestId = null;
+    let autoSyncTimer = null;
+    let cloudPollTimer = null;
+    let syncChannel = null;
+    let html5QrScanner = null;
+    let countdownInterval = null;
+
+    // ==================== نظام الإشعارات الأنيق (بديل alert) ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-400 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-400 text-rose-100',
+        info: 'bg-nile-deep/95 border-gold text-gold-light'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-sparkles text-gold-light'
+      };
+      el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-2xl text-xs font-extrabold backdrop-blur-xl transition-all duration-300 ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== نظام المزامنة التلقائية السحابية والمحلية ====================
+    function setSyncBadgeState(mode, label) {
+      const badge = document.getElementById('sync-status-badge');
+      const textEl = document.getElementById('sync-status-text');
+      if (!badge || !textEl) return;
+      textEl.textContent = label;
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border shrink-0 ';
+      if (mode === 'syncing') {
+        badge.className += 'bg-amber-500/20 text-amber-200 border-amber-400/40';
+      } else if (mode === 'error') {
+        badge.className += 'bg-rose-500/20 text-rose-200 border-rose-400/40';
+      } else {
+        badge.className += 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30';
+      }
+    }
+
+    async function pushStateToCloud() {
+      if (!state.roomId) return;
+      try {
+        const cleanRoom = encodeURIComponent(state.roomId.trim().toLowerCase());
+        await fetch(`${CLOUD_KV_BASE}/${cleanRoom}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        setSyncBadgeState('synced', 'متزامن سحابياً');
+      } catch (err) {
+        setSyncBadgeState('synced', 'محفوظ محلياً');
+      }
+    }
+
+    async function pullStateFromCloud(silent = true) {
+      if (!state.roomId) return;
+      try {
+        const cleanRoom = encodeURIComponent(state.roomId.trim().toLowerCase());
+        const res = await fetch(`${CLOUD_KV_BASE}/${cleanRoom}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote._syncedAt && Number(remote._syncedAt) > Number(state._syncedAt || 0)) {
+          applyRemoteSyncedState(remote);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (!silent) showToast('تم جلب أحدث التعديلات من السحابة بنجاح', 'success');
+        }
+      } catch (err) {
+        // استمرار العمل بالنسخة المحلية دون إزعاج المستخدم
+      }
+    }
+
+    function saveState() {
+      try {
+        state._syncedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (syncChannel) {
+          syncChannel.postMessage({ data: state });
+        }
+        setSyncBadgeState('syncing', 'جاري الرفع...');
+        pushStateToCloud();
+      } catch (e) {
+        setSyncBadgeState('error', 'تعذر الحفظ');
+        showToast('مساحة المتصفح ممتلئة، يفضل تقليل حجم الصور المرفوعة', 'error');
+      }
+    }
+
+    function scheduleAutoSync(refreshSettingsUI = false) {
+      setSyncBadgeState('syncing', 'جاري المزامنة...');
+      if (autoSyncTimer) clearTimeout(autoSyncTimer);
+      autoSyncTimer = setTimeout(() => {
+        saveState();
+        if (refreshSettingsUI) renderAllSettingsUI();
+        if (currentMode === 'guest') renderGuestInvitation();
+      }, 250);
+    }
+
+    function applyRemoteSyncedState(incoming) {
+      if (!incoming || typeof incoming !== 'object') return;
+      state = {
+        ...state,
+        ...incoming,
+        settings: { ...DEFAULT_SETTINGS, ...(incoming.settings || {}) },
+        guests: Array.isArray(incoming.guests) ? incoming.guests : state.guests
+      };
+      setSyncBadgeState('synced', 'تمت المزامنة الفورية');
+      renderGuestsUI();
+      renderAllSettingsUI();
+      if (currentMode === 'guest') renderGuestInvitation();
+    }
+
+    function initAutoSyncListeners() {
+      if ('BroadcastChannel' in window) {
+        syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+        syncChannel.onmessage = (e) => {
+          if (e?.data?.data && Number(e.data.data._syncedAt) > Number(state._syncedAt || 0)) {
+            applyRemoteSyncedState(e.data.data);
+          }
+        };
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY && e.newValue) {
+          try {
+            const parsed = JSON.parse(e.newValue);
+            if (Number(parsed._syncedAt) > Number(state._syncedAt || 0)) {
+              applyRemoteSyncedState(parsed);
+            }
+          } catch (_) {}
+        }
+      });
+
+      // فحص دوري كل 6 ثوانٍ للمزامنة بين الهواتف المختلفة
+      cloudPollTimer = setInterval(() => pullStateFromCloud(true), 6000);
+    }
+
+    function connectCustomSyncRoom() {
+      const val = document.getElementById('sync-room-input').value.trim();
+      if (!val) {
+        showToast('يرجى كتابة كود المزامنة أولاً', 'error');
+        return;
+      }
+      state.roomId = val;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      pullStateFromCloud(false);
+      pushStateToCloud();
+      showToast(`تم ربط الهاتف بغرفة المزامنة: ${val}`, 'success');
+    }
+
+    async function forceManualSync() {
+      setSyncBadgeState('syncing', 'جاري التحديث...');
+      await pullStateFromCloud(true);
+      await pushStateToCloud();
+      showToast('تمت مزامنة كافة البيانات بين الهواتف بنجاح', 'success');
+    }
+
+    // ==================== تحميل الحالة وقراءة معاملات الرابط ====================
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+            guests: Array.isArray(parsed.guests) ? parsed.guests : [...DEFAULT_GUESTS]
+          };
+        }
+      } catch (_) {}
+
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('r') || params.get('room');
+      if (roomParam) state.roomId = roomParam;
+
+      const guestParam = params.get('g') || params.get('guest');
+      const modeParam = params.get('mode');
+
+      // دعم فك بيانات الدعوة المدمجة في الرابط المختصر إن وجدت
+      const packedParam = params.get('d');
+      if (packedParam) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(packedParam))));
+          if (decoded.g) state.settings.groom = decoded.g;
+          if (decoded.b) state.settings.bride = decoded.b;
+          if (decoded.dt) state.settings.dateDisplay = decoded.dt;
+          if (decoded.iso) state.settings.dateISO = decoded.iso;
+          if (decoded.ad) state.settings.yachtAddress = decoded.ad;
+          if (decoded.ph) state.settings.hostPhone = decoded.ph;
+          if (decoded.gn) {
+            const tempId = decoded.gid || 'VIP-LINK';
+            const exists = state.guests.find(x => x.id === tempId);
+            if (!exists) {
+              state.guests.unshift({
+                id: tempId,
+                name: decoded.gn,
+                phone: '',
+                maxCount: Number(decoded.gc || 2),
+                attendingCount: Number(decoded.gc || 2),
+                status: 'pending',
+                checkedIn: false,
+                note: decoded.gm || ''
+              });
+            }
+            activeGuestId = tempId;
+          }
+        } catch (_) {}
+      }
+
+      if (guestParam) {
+        activeGuestId = guestParam;
+      }
+
+      // إذا فتح الرابط مدعو (وجود ?g= أو ?d= بدون mode=admin) نعرض له الظرف التفاعلي مباشرة ونخفي شريط الأدمن
+      if ((guestParam || packedParam) && modeParam !== 'admin') {
+        document.getElementById('admin-topbar').classList.add('hidden');
+        switchMode('guest', false);
+      } else {
+        switchMode('admin', false);
+      }
+    }
+
+    // ==================== التبديل بين وضع المعاينة ولوحة التحكم ====================
+    function switchMode(mode, skipEnvelope = true) {
+      currentMode = mode;
+      const gate = document.getElementById('envelope-gate');
+      const guestView = document.getElementById('guest-view');
+      const adminView = document.getElementById('admin-view');
+      const btnGuest = document.getElementById('btn-mode-guest');
+      const btnAdmin = document.getElementById('btn-mode-admin');
+
+      if (mode === 'guest') {
+        adminView.classList.add('hidden');
+        btnGuest.className = 'px-3 py-1 rounded-full text-xs font-extrabold transition-all bg-gradient-to-l from-gold to-gold-light text-nile-deep shadow';
+        btnAdmin.className = 'px-3 py-1 rounded-full text-xs font-extrabold transition-all text-sky-100 hover:text-white';
+
+        renderGuestInvitation();
+
+        if (skipEnvelope) {
+          gate.classList.add('hidden');
+          guestView.classList.remove('hidden');
+          triggerRevealCards();
+        } else {
+          gate.classList.remove('hidden');
+          guestView.classList.add('hidden');
+        }
+      } else {
+        gate.classList.add('hidden');
+        guestView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        btnAdmin.className = 'px-3 py-1 rounded-full text-xs font-extrabold transition-all bg-gradient-to-l from-gold to-gold-light text-nile-deep shadow';
+        btnGuest.className = 'px-3 py-1 rounded-full text-xs font-extrabold transition-all text-sky-100 hover:text-white';
+        renderAllSettingsUI();
+        renderGuestsUI();
+      }
+    }
+
+    // ==================== فتح الظرف الكبير بالأنيميشن ====================
+    function openWeddingEnvelope() {
+      const env = document.getElementById('interactive-envelope');
+      if (!env || env.classList.contains('opened')) return;
+      env.classList.add('opened');
+
+      // تشغيل الموسيقى تلقائياً عند التفاعل إذا كانت مضافة
+      playWeddingAudioIfAvailable();
+
+      setTimeout(() => {
+        const gate = document.getElementById('envelope-gate');
+        const guestView = document.getElementById('guest-view');
+        gate.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+        gate.style.opacity = '0';
+        gate.style.transform = 'scale(1.04)';
+
+        setTimeout(() => {
+          gate.classList.add('hidden');
+          gate.style.opacity = '1';
+          gate.style.transform = 'none';
+          guestView.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          triggerRevealCards();
+        }, 520);
+      }, 850);
+    }
+
+    function triggerRevealCards() {
+      const cards = document.querySelectorAll('#guest-view .reveal-card');
+      cards.forEach((card, idx) => {
+        card.classList.remove('visible');
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, 140 * (idx + 1));
+      });
+    }
+
+    // ==================== عرض بيانات الدعوة وتحديثها ====================
+    function getActiveGuest() {
+      if (activeGuestId) {
+        const found = state.guests.find(g => g.id === activeGuestId);
+        if (found) return found;
+      }
+      return state.guests[0] || {
+        id: 'VIP-GUEST',
+        name: 'ضيوفنا الكرام',
+        maxCount: 2,
+        attendingCount: 2,
+        status: 'pending',
+        note: ''
+      };
+    }
+
+    function renderGuestInvitation() {
+      const s = state.settings;
+      const guest = getActiveGuest();
+
+      document.documentElement.style.setProperty('--font-names', s.fontNames || "'Aref Ruqaa', serif");
+
+      // تحديث شاشة الظرف
+      document.getElementById('gate-guest-name').textContent = guest.name;
+      document.getElementById('gate-guest-welcome').textContent = guest.note || s.personalMsg;
+      document.getElementById('envelope-couple-names').textContent = `${s.groom} & ${s.bride}`;
+      document.getElementById('envelope-date-preview').textContent = s.dateDisplay;
+      document.getElementById('gate-open-btn-label').textContent = s.gateBtnLabel || 'فضّ الختم وادخل ليلتنا السعيدة';
+
+      // تحديث محتويات الدعوة
+      document.getElementById('inv-verse').textContent = s.verse;
+      document.getElementById('inv-groom-name').textContent = s.groom;
+      document.getElementById('inv-bride-name').textContent = s.bride;
+      document.getElementById('inv-guest-badge-name').textContent = guest.name;
+      document.getElementById('inv-personal-message').textContent = guest.note || s.personalMsg;
+
+      document.getElementById('inv-date-arabic').textContent = s.dateArabic;
+      document.getElementById('inv-date-display').textContent = s.dateDisplay;
+      document.getElementById('inv-trip-timing').textContent = s.tripTiming;
+      document.getElementById('inv-yacht-address').textContent = s.yachtAddress;
+      document.getElementById('inv-maps-link').href = s.mapsUrl || 'https://maps.google.com';
+      document.getElementById('inv-attendance-note').textContent = s.attendanceNote;
+      document.getElementById('footer-couple-names').textContent = `${s.groom} و ${s.bride}`;
+
+      // الصورة الرئيسية
+      const heroWrap = document.getElementById('inv-hero-photo-wrap');
+      const heroImg = document.getElementById('inv-hero-photo');
+      if (s.heroPhoto) {
+        heroImg.src = s.heroPhoto;
+        heroWrap.classList.remove('hidden');
+      } else {
+        heroWrap.classList.add('hidden');
+      }
+
+      // معرض الصور
+      const galWrap = document.getElementById('inv-gallery-wrap');
+      const galGrid = document.getElementById('inv-gallery-grid');
+      if (Array.isArray(s.galleryPhotos) && s.galleryPhotos.length > 0) {
+        galWrap.classList.remove('hidden');
+        galGrid.innerHTML = s.galleryPhotos.map(src => `
+          <div class="rounded-2xl overflow-hidden border border-gold/40 shadow-md">
+            <img src="${src}" alt="صورة الحفل" class="w-full h-36 object-cover" />
+          </div>
+        `).join('');
+      } else {
+        galWrap.classList.add('hidden');
+      }
+
+      // الملاحظات الإضافية المخصصة
+      const notesList = document.getElementById('inv-custom-notes-list');
+      notesList.innerHTML = (s.customNotes || []).map(item => `
+        <div class="p-3 rounded-2xl bg-sky-950/65 border border-sky-300/20 flex items-start gap-2.5">
+          <i class="fa-solid fa-star text-gold-light text-xs mt-1"></i>
+          <div>
+            <strong class="text-xs text-gold-light block">${escapeHtml(item.title)}</strong>
+            <p class="text-xs text-sky-100 leading-relaxed">${escapeHtml(item.body)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // بيانات التذكرة وعدد الأفراد
+      const maxC = Number(guest.maxCount || 2);
+      const attC = Math.min(maxC, Math.max(1, Number(guest.attendingCount || maxC)));
+      guest.attendingCount = attC;
+
+      document.getElementById('inv-max-guests').textContent = `${maxC} ${maxC === 1 ? 'فرد' : 'أفراد'}`;
+      document.getElementById('inv-attending-count').textContent = attC;
+      document.getElementById('inv-ticket-code').textContent = guest.id;
+
+      // توليد QR Code الخاص بالمدعو
+      renderGuestQrCode(guest);
+
+      // بدء العد التنازلي
+      startCountdownTimer(s.dateISO);
+    }
+
+    function renderGuestQrCode(guest) {
+      const box = document.getElementById('guest-qrcode-box');
+      if (!box) return;
+      box.innerHTML = '';
+      // استخدام بيانات مضغوطة ومختصرة لتجنب خطأ code length overflow في مكتبة qrcodejs مع النصوص العربية
+      const qrPayload = `${guest.id}|${guest.attendingCount || guest.maxCount || 1}`;
+      try {
+        new QRCode(box, {
+          text: qrPayload,
+          width: 132,
+          height: 132,
+          colorDark: '#071E3D',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (err) {
+        box.innerHTML = `<div class="p-3 text-xs font-mono font-black text-nile-deep">${escapeHtml(guest.id)}</div>`;
+      }
+    }
+
+    // ==================== تعديل المدعو لعدد الأفراد وإرسال التأكيد عبر واتساب ====================
+    function adjustGuestAttendingCount(delta) {
+      const guest = getActiveGuest();
+      const maxC = Number(guest.maxCount || 2);
+      let current = Number(guest.attendingCount || maxC);
+      const next = current + delta;
+
+      if (next < 1) {
+        showToast('الحد الأدنى للحضور هو فرد واحد، أو يمكنك اختيار الاعتذار بالأسفل', 'info');
+        return;
+      }
+      if (next > maxC) {
+        showToast(`الحد الأقصى المخصص لهذه الدعوة هو ${maxC} أفراد`, 'info');
+        return;
+      }
+
+      guest.attendingCount = next;
+      document.getElementById('inv-attending-count').textContent = next;
+      renderGuestQrCode(guest);
+      scheduleAutoSync(false);
+    }
+
+    function confirmAttendanceViaWhatsApp() {
+      const guest = getActiveGuest();
+      const s = state.settings;
+      const count = Number(guest.attendingCount || guest.maxCount || 1);
+      const wish = document.getElementById('guest-wish-input').value.trim();
+
+      guest.status = 'confirmed';
+      guest.attendingCount = count;
+      saveState();
+      renderGuestsUI();
+
+      const hostPhone = (s.hostPhone || '').replace(/[^\d]/g, '');
+      let msg = `ألف مبروك للعروسين ${s.groom} و ${s.bride} 💍✨\n`;
+      msg += `أنا: *${guest.name}*\n`;
+      msg += `أؤكد تشريفي وحضوري لحفل الزفاف بإذن الله.\n`;
+      msg += `• عدد الأفراد الحاضرين: *${count}* من أصل (${guest.maxCount})\n`;
+      msg += `• كود التذكرة: *${guest.id}*\n`;
+      if (wish) {
+        msg += `• تهنئة خاصة: "${wish}"`;
+      }
+
+      showToast('تم تسجيل تأكيد حضورك، جاري فتح واتساب للإرسال...', 'success');
+      const waUrl = hostPhone
+        ? `https://wa.me/${hostPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function apologizeViaWhatsApp() {
+      const guest = getActiveGuest();
+      const s = state.settings;
+      const wish = document.getElementById('guest-wish-input').value.trim();
+
+      guest.status = 'declined';
+      saveState();
+      renderGuestsUI();
+
+      const hostPhone = (s.hostPhone || '').replace(/[^\d]/g, '');
+      let msg = `ألف مبروك للعروسين ${s.groom} و ${s.bride} 💐\n`;
+      msg += `أنا: *${guest.name}*\n`;
+      msg += `أعتذر بكل أسف لعدم تمكني من الحضور لظروف خاصة، وأتمنى لكم حياة زوجية سعيدة ومليئة بالحب والبركة.\n`;
+      if (wish) msg += `"${wish}"`;
+
+      const waUrl = hostPhone
+        ? `https://wa.me/${hostPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // ==================== العد التنازلي ====================
+    function startCountdownTimer(isoDate) {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const target = new Date(`${isoDate || '2026-12-20'}T15:30:00`).getTime();
+
+      const tick = () => {
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const dEl = document.getElementById('cd-days');
+        if (!dEl) return;
+        dEl.textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      };
+
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    // ==================== إدارة المدعوين والروابط المختصرة في لوحة التحكم ====================
+    function buildGuestShortInviteUrl(guest) {
+      const s = state.settings;
+      let base = (s.baseUrl || '').trim();
+      if (!base) {
+        base = window.location.origin + window.location.pathname;
+      }
+      base = base.replace(/\/+$/, '');
+
+      // حزم البيانات الأساسية في كود مضغوط حتى يفتح الرابط على أي هاتف فوراً بكل التفاصيل
+      const miniPayload = {
+        g: s.groom,
+        b: s.bride,
+        dt: s.dateDisplay,
+        iso: s.dateISO,
+        ad: s.yachtAddress,
+        ph: s.hostPhone,
+        gid: guest.id,
+        gn: guest.name,
+        gc: guest.maxCount,
+        gm: guest.note || ''
+      };
+      const packed = btoa(unescape(encodeURIComponent(JSON.stringify(miniPayload))));
+      const sep = base.includes('?') ? '&' : '?';
+      return `${base}${sep}g=${encodeURIComponent(guest.id)}&r=${encodeURIComponent(state.roomId)}&d=${encodeURIComponent(packed)}`;
+    }
+
+    function handleAddGuest(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-guest-name').value.trim();
+      const phone = document.getElementById('new-guest-phone').value.trim();
+      const count = Math.max(1, Number(document.getElementById('new-guest-count').value || 2));
+      const note = document.getElementById('new-guest-note').value.trim();
+
+      if (!name) return;
+
+      const nextNum = state.guests.length + 1;
+      const newGuest = {
+        id: `VIP-${String(nextNum).padStart(3, '0')}`,
+        name,
+        phone,
+        maxCount: count,
+        attendingCount: count,
+        status: 'pending',
+        checkedIn: false,
+        note
+      };
+
+      state.guests.unshift(newGuest);
+      saveState();
+      renderGuestsUI();
+
+      document.getElementById('new-guest-name').value = '';
+      document.getElementById('new-guest-phone').value = '';
+      document.getElementById('new-guest-note').value = '';
+      showToast(`تمت إضافة "${name}" بعدد ${count} أفراد ومزامنته تلقائياً`, 'success');
+    }
+
+    function sendDirectWhatsAppInvite(guestId) {
+      const guest = state.guests.find(g => g.id === guestId);
+      if (!guest) return;
+      const s = state.settings;
+      const inviteLink = buildGuestShortInviteUrl(guest);
+
+      let text = `✨ *دعوة زفاف خاصة* ✨\n`;
+      text += `يسعدنا ويشرفنا دعوة *${guest.name}*\n`;
+      text += `لحضور حفل زفاف *${s.groom} & ${s.bride}*\n`;
+      text += `📅 التاريخ: *${s.dateArabic}* (${s.dateDisplay})\n`;
+      text += `👥 عدد الأفراد المخصص: *${guest.maxCount}*\n\n`;
+      text += `💌 لفتح بطاقة الدعوة التفاعلية وتأكيد الحضور:\n${inviteLink}`;
+
+      const cleanPhone = (guest.phone || '').replace(/[^\d]/g, '');
+      const waUrl = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
+    }
+
+    function copyGuestInviteLink(guestId) {
+      const guest = state.guests.find(g => g.id === guestId);
+      if (!guest) return;
+      const url = buildGuestShortInviteUrl(guest);
+      copyTextFallback(url);
+      showToast(`تم نسخ رابط دعوة "${guest.name}"`, 'success');
+    }
+
+    function previewSpecificGuest(guestId) {
+      activeGuestId = guestId;
+      switchMode('guest', false);
+    }
+
+    function deleteGuest(guestId) {
+      state.guests = state.guests.filter(g => g.id !== guestId);
+      saveState();
+      renderGuestsUI();
+      showToast('تم حذف المدعو ومزامنة القائمة', 'info');
+    }
+
+    function renderGuestsUI() {
+      const container = document.getElementById('guests-list-container');
+      if (!container) return;
+
+      // تحديث الإحصائيات
+      const totalInvites = state.guests.length;
+      const totalPeople = state.guests.reduce((acc, g) => acc + Number(g.maxCount || 1), 0);
+      const confirmedPeople = state.guests
+        .filter(g => g.status === 'confirmed')
+        .reduce((acc, g) => acc + Number(g.attendingCount || g.maxCount || 1), 0);
+      const checkedInPeople = state.guests
+        .filter(g => g.checkedIn)
+        .reduce((acc, g) => acc + Number(g.attendingCount || g.maxCount || 1), 0);
+
+      document.getElementById('stat-total-invites').textContent = totalInvites;
+      document.getElementById('stat-total-people').textContent = totalPeople;
+      document.getElementById('stat-confirmed-people').textContent = confirmedPeople;
+      document.getElementById('stat-checkedin-people').textContent = checkedInPeople;
+
+      if (state.guests.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center rounded-3xl bg-nile-deep/60 border border-sky-300/20 text-xs text-sky-200">لا يوجد مدعوون حالياً، أضف أول مدعو من النموذج أعلاه.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.guests.map(g => {
+        const statusBadge = g.status === 'confirmed'
+          ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">مؤكد (${g.attendingCount}/${g.maxCount})</span>`
+          : g.status === 'declined'
+            ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500/20 text-rose-300 border border-rose-400/30">معتذر</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-200 border border-amber-400/30">بانتظار الرد (${g.maxCount} أفراد)</span>`;
+
+        const checkBadge = g.checkedIn
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/25 text-sky-200 border border-sky-400/40"><i class="fa-solid fa-check-double ml-1"></i>دخل اليخت</span>`
+          : '';
+
+        return `
+          <div class="section-azure-glass rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-mono font-bold text-gold-light bg-nile-deep px-2 py-0.5 rounded-md">${escapeHtml(g.id)}</span>
+                <h4 class="text-sm font-black text-white">${escapeHtml(g.name)}</h4>
+                ${statusBadge}
+                ${checkBadge}
+              </div>
+              <p class="text-[11px] text-sky-200">
+                ${g.phone ? `<i class="fa-brands fa-whatsapp text-emerald-400 ml-1"></i>${escapeHtml(g.phone)} • ` : ''}
+                ${g.note ? escapeHtml(g.note) : 'دعوة خاصة لحضور الزفاف'}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="sendDirectWhatsAppInvite('${g.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center gap-1.5 shadow">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>إرسال واتساب</span>
+              </button>
+              <button onclick="copyGuestInviteLink('${g.id}')" class="p-2 rounded-xl bg-sky-500/25 hover:bg-sky-500/40 text-sky-100 text-xs" title="نسخ الرابط">
+                <i class="fa-solid fa-link"></i>
+              </button>
+              <button onclick="previewSpecificGuest('${g.id}')" class="p-2 rounded-xl bg-gold/25 hover:bg-gold/40 text-gold-light text-xs" title="معاينة دعوة هذا الضيف">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+              <button onclick="deleteGuest('${g.id}')" class="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 text-xs" title="حذف">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== إعدادات المحتوى والصور والملاحظات ====================
+    function renderAllSettingsUI() {
+      const s = state.settings;
+      document.getElementById('topbar-couple-title').textContent = `${s.groom} و ${s.bride}`;
+      document.getElementById('sync-room-input').value = state.roomId || 'mohamed-sara-2026';
+      document.getElementById('set-base-url').value = s.baseUrl || '';
+
+      document.getElementById('set-groom').value = s.groom;
+      document.getElementById('set-bride').value = s.bride;
+      document.getElementById('set-date-iso').value = s.dateISO;
+      document.getElementById('set-date-display').value = s.dateDisplay;
+      document.getElementById('set-host-phone').value = s.hostPhone;
+      document.getElementById('set-gate-btn').value = s.gateBtnLabel;
+      document.getElementById('set-verse').value = s.verse;
+      document.getElementById('set-personal-msg').value = s.personalMsg;
+      document.getElementById('set-trip-timing').value = s.tripTiming;
+      document.getElementById('set-yacht-address').value = s.yachtAddress;
+      document.getElementById('set-maps-url').value = s.mapsUrl;
+      document.getElementById('set-attendance-note').value = s.attendanceNote;
+      document.getElementById('set-audio-url').value = s.audioUrl || '';
+      document.getElementById('set-hero-photo-url').value = s.heroPhoto && s.heroPhoto.startsWith('http') ? s.heroPhoto : '';
+      document.getElementById('set-font-names').value = s.fontNames || "'Aref Ruqaa', serif";
+
+      // عرض الملاحظات المخصصة في لوحة التحكم
+      const adminNotes = document.getElementById('admin-custom-notes-list');
+      adminNotes.innerHTML = (s.customNotes || []).map(item => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-nile-deep/80 border border-sky-400/25 text-xs">
+          <div>
+            <strong class="text-gold-light">${escapeHtml(item.title)}:</strong>
+            <span class="text-sky-100">${escapeHtml(item.body)}</span>
+          </div>
+          <button onclick="removeCustomNoteItem('${item.id}')" class="text-rose-300 hover:text-rose-200 px-2">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // عرض الصور المصغرة للمعرض
+      const galPrev = document.getElementById('admin-gallery-preview');
+      galPrev.innerHTML = (s.galleryPhotos || []).map((src, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-sky-300/30 h-20">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <button onclick="removeGalleryPhoto(${idx})" class="absolute top-1 left-1 w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function bindSettingsEvents() {
+      document.querySelectorAll('.set-field').forEach(el => {
+        el.addEventListener('input', () => {
+          const s = state.settings;
+          s.groom = document.getElementById('set-groom').value.trim() || 'محمد';
+          s.bride = document.getElementById('set-bride').value.trim() || 'سارة';
+          const iso = document.getElementById('set-date-iso').value;
+          if (iso) {
+            s.dateISO = iso;
+            const d = new Date(`${iso}T15:00:00`);
+            if (!isNaN(d.getTime())) {
+              const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+              const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+              s.dateArabic = `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+            }
+          }
+          s.dateDisplay = document.getElementById('set-date-display').value.trim();
+          s.hostPhone = document.getElementById('set-host-phone').value.trim();
+          s.gateBtnLabel = document.getElementById('set-gate-btn').value.trim();
+          s.verse = document.getElementById('set-verse').value.trim();
+          s.personalMsg = document.getElementById('set-personal-msg').value.trim();
+          s.tripTiming = document.getElementById('set-trip-timing').value.trim();
+          s.yachtAddress = document.getElementById('set-yacht-address').value.trim();
+          s.mapsUrl = document.getElementById('set-maps-url').value.trim();
+          s.attendanceNote = document.getElementById('set-attendance-note').value.trim();
+          s.audioUrl = document.getElementById('set-audio-url').value.trim();
+          s.baseUrl = document.getElementById('set-base-url').value.trim();
+
+          const heroUrl = document.getElementById('set-hero-photo-url').value.trim();
+          if (heroUrl) s.heroPhoto = heroUrl;
+
+          document.getElementById('topbar-couple-title').textContent = `${s.groom} و ${s.bride}`;
+          scheduleAutoSync(false);
+        });
+      });
+    }
+
+    function updateTypographySettings() {
+      state.settings.fontNames = document.getElementById('set-font-names').value;
+      scheduleAutoSync(false);
+      showToast('تم تحديث نمط الخط بنجاح', 'success');
+    }
+
+    function addCustomNoteItem() {
+      const title = document.getElementById('new-custom-note-title').value.trim();
+      const body = document.getElementById('new-custom-note-body').value.trim();
+      if (!title || !body) {
+        showToast('اكتب عنوان المعلومة ونصها أولاً', 'error');
+        return;
+      }
+      state.settings.customNotes.push({
+        id: 'note-' + Date.now(),
+        title,
+        body
+      });
+      document.getElementById('new-custom-note-title').value = '';
+      document.getElementById('new-custom-note-body').value = '';
+      saveState();
+      renderAllSettingsUI();
+      showToast('تمت إضافة المعلومة إلى الدعوة', 'success');
+    }
+
+    function removeCustomNoteItem(id) {
+      state.settings.customNotes = state.settings.customNotes.filter(n => n.id !== id);
+      saveState();
+      renderAllSettingsUI();
+    }
+
+    // ضغط الصور المرفوعة تلقائياً لضمان سرعة المزامنة السحابية بين الهواتف
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(event, target) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      try {
+        if (target === 'hero') {
+          const dataUrl = await compressImageFile(files[0], 900, 0.78);
+          state.settings.heroPhoto = dataUrl;
+          saveState();
+          renderAllSettingsUI();
+          showToast('تم رفع الصورة الرئيسية وإضافتها للدعوة', 'success');
+        } else {
+          for (const f of files.slice(0, 4)) {
+            const dataUrl = await compressImageFile(f, 700, 0.72);
+            state.settings.galleryPhotos.push(dataUrl);
+          }
+          saveState();
+          renderAllSettingsUI();
+          showToast('تمت إضافة الصور إلى معرض الدعوة', 'success');
+        }
+      } catch (_) {
+        showToast('تعذر معالجة الصورة، جرب صورة أخرى', 'error');
+      }
+    }
+
+    function clearHeroPhoto() {
+      state.settings.heroPhoto = '';
+      document.getElementById('set-hero-photo-url').value = '';
+      saveState();
+      renderAllSettingsUI();
+      showToast('تمت إزالة الصورة الرئيسية', 'info');
+    }
+
+    function removeGalleryPhoto(idx) {
+      state.settings.galleryPhotos.splice(idx, 1);
+      saveState();
+      renderAllSettingsUI();
+    }
+
+    // ==================== تبويبات لوحة التحكم ====================
+    function switchAdminTab(tab) {
+      ['guests', 'settings', 'scanner'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-l from-gold to-gold-light text-nile-deep shadow transition';
+        } else {
+          btn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-sky-200 hover:text-white transition';
+        }
+      });
+      if (tab !== 'scanner') stopQrScanner();
+    }
+
+    // ==================== ماسح QR عند بوابة الدخول ====================
+    function startQrScanner() {
+      if (html5QrScanner) return;
+      const box = document.getElementById('qr-reader-container');
+      box.innerHTML = '';
+      html5QrScanner = new Html5Qrcode('qr-reader-container');
+      html5QrScanner.start(
+        { facingMode: 'environment' },
+        { fps: 10, qrbox: { width: 220, height: 220 } },
+        (decodedText) => {
+          handleScannedQrPayload(decodedText);
+        },
+        () => {}
+      ).catch(() => {
+        html5QrScanner = null;
+        showToast('تعذر الوصول للكاميرا، تأكد من إعطاء الصلاحية أو استخدم الإدخال اليدوي', 'error');
+      });
+    }
+
+    function stopQrScanner() {
+      if (html5QrScanner) {
+        html5QrScanner.stop().then(() => {
+          html5QrScanner.clear();
+          html5QrScanner = null;
+        }).catch(() => {
+          html5QrScanner = null;
+        });
+      }
+    }
+
+    function verifyManualTicket() {
+      const code = document.getElementById('manual-ticket-input').value.trim().toUpperCase();
+      if (!code) return;
+      handleScannedQrPayload(code);
+    }
+
+    function handleScannedQrPayload(raw) {
+      let ticketId = String(raw || '').trim();
+      if (ticketId.includes('|')) {
+        ticketId = ticketId.split('|')[0].trim();
+      } else {
+        try {
+          const parsed = JSON.parse(ticketId);
+          if (parsed.t) ticketId = parsed.t;
+        } catch (_) {}
+      }
+
+      const guest = state.guests.find(g => g.id.toUpperCase() === String(ticketId).toUpperCase());
+      const resBox = document.getElementById('scanner-result-box');
+      resBox.classList.remove('hidden');
+
+      if (!guest) {
+        resBox.className = 'max-w-md mx-auto p-4 rounded-2xl text-right bg-rose-950/90 border border-rose-400 text-rose-100';
+        resBox.innerHTML = `<p class="font-black text-sm"><i class="fa-solid fa-circle-xmark ml-1"></i>كود غير مسجل: ${escapeHtml(ticketId)}</p>`;
+        return;
+      }
+
+      const already = guest.checkedIn;
+      guest.checkedIn = true;
+      guest.status = 'confirmed';
+      saveState();
+      renderGuestsUI();
+
+      resBox.className = `max-w-md mx-auto p-4 rounded-2xl text-right border ${already ? 'bg-amber-950/90 border-amber-400 text-amber-100' : 'bg-emerald-950/90 border-emerald-400 text-emerald-100'}`;
+      resBox.innerHTML = `
+        <p class="font-black text-base mb-1">${already ? '⚠️ تم تسجيل دخول هذه التذكرة مسبقاً' : '✅ تذكرة صحيحة — مرحباً بالضيف!'}</p>
+        <p class="text-xs">الاسم: <strong>${escapeHtml(guest.name)}</strong></p>
+        <p class="text-xs">عدد الأفراد المسموح: <strong>${guest.attendingCount || guest.maxCount} أفراد</strong> (${escapeHtml(guest.id)})</p>
+      `;
+    }
+
+    // ==================== نسخ الروابط ====================
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+
+    function copyShortMasterLink() {
+      const base = (state.settings.baseUrl || (window.location.origin + window.location.pathname)).replace(/\/+$/, '');
+      const url = `${base}?r=${encodeURIComponent(state.roomId)}`;
+      copyTextFallback(url);
+      showToast('تم نسخ الرابط المختصر العام بنجاح', 'success');
+    }
+
+    function copyAdminControlLink() {
+      const base = (state.settings.baseUrl || (window.location.origin + window.location.pathname)).replace(/\/+$/, '');
+      const url = `${base}?mode=admin&r=${encodeURIComponent(state.roomId)}`;
+      copyTextFallback(url);
+      showToast('تم نسخ رابط لوحة التحكم لفتحه على هاتفك الثاني', 'success');
+    }
+
+    // ==================== الصوت ====================
+    function playWeddingAudioIfAvailable() {
+      const url = state.settings.audioUrl;
+      const player = document.getElementById('wedding-audio-player');
+      const bar = document.getElementById('floating-audio-bar');
+      if (!url || !player) return;
+      player.src = url;
+      bar.classList.remove('hidden');
+      player.play().catch(() => {
+        document.getElementById('audio-toggle-icon').className = 'fa-solid fa-play text-xs';
+      });
+    }
+
+    function toggleWeddingAudio() {
+      const player = document.getElementById('wedding-audio-player');
+      const icon = document.getElementById('audio-toggle-icon');
+      if (!player) return;
+      if (player.paused) {
+        player.play();
+        icon.className = 'fa-solid fa-pause text-xs';
+      } else {
+        player.pause();
+        icon.className = 'fa-solid fa-play text-xs';
+      }
+    }
+
+    // ==================== خلفية أمواج النيل المتحركة ====================
+    function initNileCanvas() {
+      const canvas = document.getElementById('nile-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h, t = 0;
+
+      const resize = () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 24) {
+            const y = h * (0.68 + i * 0.1) + Math.sin(x * 0.004 + t + i * 1.5) * 18;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fillStyle = i === 0
+            ? 'rgba(56, 163, 209, 0.12)'
+            : i === 1
+              ? 'rgba(29, 111, 165, 0.16)'
+              : 'rgba(212, 175, 55, 0.06)';
+          ctx.fill();
+        }
+        t += 0.015;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // ==================== التشغيل عند التحميل ====================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initNileCanvas();
+      initAutoSyncListeners();
+      loadInitialState();
+      bindSettingsEvents();
+      await pullStateFromCloud(true);
+      if (currentMode === 'admin') {
+        renderAllSettingsUI();
+        renderGuestsUI();
+      } else {
+        renderGuestInvitation();
+      }
+    });
+  </script>
+</body>
+</html>
